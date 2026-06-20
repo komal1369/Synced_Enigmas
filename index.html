@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarvam Ecosystem Console</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="nav-sidebar">
+    <div class="brand-block" onclick="routeToModule('home-page')" style="cursor:pointer; margin-bottom: 24px;">
+      <h2>Sarvam</h2>
+      <p>Fixing Infrastructure via Social Impact</p>
+    </div>
+
+    <div class="theme-switch-wrapper">
+      <span class="theme-switch-label">Dark Theme</span>
+      <label class="switch-toggle">
+        <input type="checkbox" id="theme-toggle-checkbox" onclick="toggleThemePipeline()">
+        <span class="slider-round"></span>
+      </label>
+    </div>
+    
+    <div class="nav-menu-group">
+      <button class="btn-sidebar active" id="menu-home" onclick="routeToModule('home-page')">Home Ecosystem</button>
+      <button class="btn-sidebar" id="menu-citizen" onclick="routeToModule('citizen-page')">Citizen Module</button>
+      <button class="btn-sidebar" id="menu-volunteer" onclick="routeToModule('volunteer-page')">Volunteer Module</button>
+      <button class="btn-sidebar" id="menu-crowdfund" onclick="routeToModule('crowdfund-page')">Resource & Crowdfund</button>
+      <button class="btn-sidebar" id="menu-gamify" onclick="routeToModule('gamify-page')">Gamification Hub</button>
+    </div>
+  </aside>
+
+  <main class="main-viewport">
+
+    <section id="home-page" class="page-module active-module">
+      <div class="glass-card" style="padding: 60px 40px; text-align:center;">
+        <h1 style="font-size: 3.5rem; font-weight:800; letter-spacing:-0.04em; margin-bottom:16px; line-height: 1.15;"> Heal Your City.</h1>
+        <p style="color:var(--text-muted); max-width:650px; margin:0 auto 35px auto; line-height:1.65; font-size: 1.05rem;">Welcome to the crew. Take a quick snapshot of structural flaws or utility issues within your neighborhood to alert localized volunteer response networks immediately.</p>
+        <button class="btn-action" onclick="routeToModule('citizen-page')">Report a Problem</button>
+      </div>
+
+      <div class="layout-grid-3x">
+        <div class="glass-card" style="text-align:center;">
+          <h3 style="font-family:'JetBrains Mono'; font-size:2.5rem; color:var(--blue-primary)">1,245</h3>
+          <p style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-top:6px; font-weight: 700; letter-spacing: 0.05em;">Problems Solved</p>
+        </div>
+        <div class="glass-card" style="text-align:center;">
+          <h3 style="font-family:'JetBrains Mono'; font-size:2.5rem; color:var(--blue-primary)">3,582</h3>
+          <p style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-top:6px; font-weight: 700; letter-spacing: 0.05em;">Volunteers Connected</p>
+        </div>
+        <div class="glass-card" style="text-align:center;">
+          <h3 style="font-family:'JetBrains Mono'; font-size:2.5rem; color:var(--blue-primary)">123</h3>
+          <p style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-top:6px; font-weight: 700; letter-spacing: 0.05em;">NGOs Registered</p>
+        </div>
+      </div>
+
+      <h3 class="section-headline">Field Execution Proofs</h3>
+      <div class="proof-gallery" id="proof-gallery-root"></div>
+
+      <div class="layout-grid-2x" style="margin-top:20px;">
+        <div>
+          <h3 class="section-headline">Highest Ranked Responders</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px; margin-top:-14px; font-weight: 500;">Click a profile card to view historical field records.</p>
+          <div class="leaderboard-list" id="individual-leaderboard-root"></div>
+        </div>
+        <div>
+          <h3 class="section-headline">Highest Ranked NGOs</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px; margin-top:-14px; font-weight: 500;">Click an organization card to view tracking metrics.</p>
+          <div class="leaderboard-list" id="ngo-leaderboard-root"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="citizen-page" class="page-module">
+      <div class="citizen-form-wrapper">
+        
+        <div id="citizen-form-stage">
+          <div class="glass-card" style="margin-bottom: 0;">
+            <div class="form-header-block">
+              <h2>Report a Community Issue</h2>
+              <p>File infrastructure anomalies. Your reporting details instantly stream to local response dispatch crews.</p>
+            </div>
+
+            <form id="internal-citizen-form" onsubmit="processCitizenFormPipeline(event)">
+              <div class="form-stack-container">
+                
+                <div class="form-flex-row split-2x">
+                  <div class="field-element-group">
+                    <label for="citizen-category">Issue Classification</label>
+                    <select id="citizen-category" class="input-box-style" required>
+                      <option value="" disabled selected>Select Category</option>
+                      <option value="Pothole Damage">Pothole & Road Damage</option>
+                      <option value="Water Utility Issue">Water Utility Leak / Issue</option>
+                      <option value="Garbage Overflow">Garbage Overflow</option>
+                      <option value="Street Light Failure">Street Light Failure</option>
+                      <option value="Other Damage">Other Infrastructure</option>
+                    </select>
+                  </div>
+                  <div class="field-element-group">
+                    <label for="citizen-headline">Little Brief Headline</label>
+                    <input type="text" id="citizen-headline" class="input-box-style" placeholder="e.g., Broken public tap line leaking" required />
+                  </div>
+                </div>
+
+                <div class="form-flex-row">
+                  <div class="field-element-group">
+                    <label for="citizen-details">Full Problem Description</label>
+                    <textarea id="citizen-details" class="input-box-style" rows="5" placeholder="Detail full structural safety threats or material damage specifics here..." required></textarea>
+                  </div>
+                </div>
+
+                <div class="form-flex-row">
+                  <div class="field-element-group">
+                    <label for="citizen-address">Exact Location Address</label>
+                    <input type="text" id="citizen-address" class="input-box-style" placeholder="Provide street name, block area, or landmark intersections..." required />
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-action" style="width: 100%; padding: 16px; font-size: 1rem; margin-top: 8px;">Broadcast Public Incident</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div id="citizen-match-stage" style="display: none;">
+          <div class="back-navigation-row">
+            <button type="button" class="btn-back-text" onclick="returnToReportingForm()">
+              ← Back to Report Form
+            </button>
+          </div>
+
+          <div class="post-success-banner">
+            <span class="post-success-icon">✓</span>
+            <span class="post-success-msg">Incident Successfully Logged & Digitally Mapped</span>
+          </div>
+          
+          <div class="reported-summary-box">
+            <h2 id="display-post-title" style="font-weight: 800; font-size: 1.6rem; color: var(--text-main);"></h2>
+            <p id="display-post-loc" style="font-size: 0.9rem; color: var(--text-muted); font-weight: 600; margin-top: 4px;"></p>
+          </div>
+
+          <h3 class="section-headline" style="margin-top: 0; padding-left: 12px;">Nearest First Responders</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px; margin-top: -16px; font-weight: 500;">Directly alert up to 5 surrounding crews to fast-track field support.</p>
+          
+          <div class="leaderboard-list" id="citizen-match-list-root"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="volunteer-page" class="page-module">
+      <h3 class="section-headline">Geo-Fenced Radar Alerts</h3>
+      <div class="layout-grid-2x" id="volunteer-radar-target"></div>
+    </section>
+
+    <section id="crowdfund-page" class="page-module">
+      <h3 class="section-headline">Active Budgets & Micro-Donations</h3>
+      <div class="layout-grid-2x">
+        <div class="glass-card">
+          <h4 style="font-weight: 800; font-size: 1.15rem;">Material Request: Cement Mix</h4>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-top:8px; line-height: 1.5;">Required for repairs on local road infrastructure.</p>
+          <button class="btn-action" style="margin-top:20px; font-size:0.85rem; padding: 10px 20px;" onclick="alert('Item Pledged!')">Pledge Donation</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gamify-page" class="page-module">
+      <h3 class="section-headline">Certificates & Verified Milestones</h3>
+      <div class="glass-card" style="max-width:600px; margin: 0 auto; text-align:center; padding: 50px 30px;">
+        <h4 style="font-weight: 800; font-size: 1.35rem;">Social Impact Certificate</h4>
+        <p style="color:var(--text-muted); font-size:0.95rem; margin-top:10px; margin-bottom:28px; line-height: 1.6;">Resolve 10 validated field tickets to generate your official document.</p>
+        <button class="btn-action" style="opacity:0.4; cursor: not-allowed;" disabled>Unlock Certificate</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="profile-modal" id="bio-modal-mask" onclick="closeProfileModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="close-modal-btn" onclick="closeProfileModal()">&times;</button>
+      <img src="" id="modal-avatar-target" class="modal-avatar" alt="Avatar Target">
+      <h3 id="modal-name-target" style="font-size:1.6rem; font-weight:800; tracking: -0.02em;"></h3>
+      <span id="modal-karma-target" style="font-family:'JetBrains Mono'; color:var(--emerald-accent); font-weight:700; display:block; margin:6px 0 24px 0; font-size: 1.05rem;"></span>
+      <p id="modal-bio-target" style="color:var(--text-muted); line-height:1.7; font-size:1rem; text-align:left;"></p>
+    </div>
+  </div>
+
+  <script src="java.js"></script>
+</body>
+</html>
